@@ -13,6 +13,7 @@ login_info: dict = {"username": "password",
                     "SOh287dB": "sI!*(@HD)"}
 valid_username: bool = False
 valid_password: bool = False
+security_level: str
 
 given_username: str = input("Enter username: ")
 for username in login_info:
@@ -29,4 +30,10 @@ else:
     print("Access Denied")
     sys.exit()
 
-print("Welcome,", given_username + '.')
+if given_username == "guest":
+    security_level = "Guest access"
+else:
+    security_level = "Security Level 1"
+    
+
+print("Welcome,", given_username + '.', "You have", security_level + '.')
